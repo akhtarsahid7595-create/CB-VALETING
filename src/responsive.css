@@ -1,0 +1,24 @@
+@media (max-width: 1100px) {
+  .nav { height: 72px; padding: 0 6vw; }
+  .brand { font-size: 18px; }
+  .nav-cta { display: none; }
+  .menu { display: block; margin-left: auto; }
+  .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--cream); padding: 24px 6vw; flex-direction: column; margin: 0; gap: 24px; }
+  .nav-links.open { display: flex; }
+  .hero { margin-top: 72px; min-height: 720px; }
+  .hero-copy { left: 8vw; right: 8vw; }
+  .hero h1 { font-size: 64px; }
+  .split-section { grid-template-columns: 1fr; }
+  .intro, .contact { padding: 90px 8vw; min-height: 0; gap: 45px; }
+  .intro h2, .section-heading h2, .contact h2 { font-size: 56px; }
+  .services { display: flex; flex-direction: column; }
+  .service-image { height: 420px; }
+  .dark-panel { padding: 80px 8vw; }
+  .projects { padding: 90px 8vw; }
+  .section-heading { display: block; margin-bottom: 45px; }
+  .section-heading > p { margin-top: 30px; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project-grid article img { height: 300px; }
+  footer { padding: 60px 8vw 30px; grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}

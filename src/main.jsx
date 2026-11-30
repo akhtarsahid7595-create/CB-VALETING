@@ -1,49 +1,29 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
+import './responsive.css';
+
 const ArrowUpRight = () => <span aria-hidden="true">↗</span>;
 const Menu = () => <span aria-hidden="true" className="icon">☰</span>;
 const X = () => <span aria-hidden="true" className="icon">×</span>;
 const Phone = () => <span aria-hidden="true">☎</span>;
 const Mail = () => <span aria-hidden="true">✉</span>;
 const MapPin = () => <span aria-hidden="true">⌖</span>;
-
-const services = ['Lawn mowing', 'Hedge cutting & pruning', 'Tree felling & reduction', 'Stump grinding', 'Turf laying', 'Fencing & decking', 'Slab laying', 'Shed bases & roofing', 'High pressure washing'];
+const services = ['All waste uplifts', 'Garage demolition', 'Bin emptying', 'Construction waste', 'Trade waste', 'Shed dismantle & dispose', 'Tree & hedge removal'];
 
 function App() {
   const [open, setOpen] = React.useState(false);
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); setOpen(false); };
   return <div className="site">
-    <header className="nav">
-      <button className="brand" onClick={() => scrollTo('home')} aria-label="Apple Tree Landscapes home"><span>APPLE TREE</span><small>LANDSCAPES · TREE & GARDEN SERVICES</small></button>
-      <nav className={open ? 'nav-links open' : 'nav-links'}>
-        {['home','about','services','projects','contact'].map((id) => <button key={id} onClick={() => scrollTo(id)}>{id}</button>)}
-      </nav>
-      <button className="menu" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X/> : <Menu/>}</button>
-      <button className="nav-cta" onClick={() => scrollTo('contact')}>FREE QUOTE <ArrowUpRight size={16}/></button>
-    </header>
-
+    <header className="nav"><button className="brand" onClick={() => scrollTo('home')} aria-label="DLC Van Services home"><span>DLC</span><small>VAN SERVICES</small></button><nav className={open ? 'nav-links open' : 'nav-links'}>{['home','about','services','work','contact'].map((id) => <button key={id} onClick={() => scrollTo(id)}>{id}</button>)}</nav><button className="menu" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X/> : <Menu/>}</button><button className="nav-cta" onClick={() => scrollTo('contact')}>FREE QUOTE <ArrowUpRight/></button></header>
     <main>
-      <section id="home" className="hero">
-        <img src="/assets/hero.png" alt="A finished garden patio and lawn" />
-        <div className="hero-overlay" />
-        <div className="hero-copy"><p className="eyebrow light">TREE & GARDEN SERVICES · HELPING GARDENS LOOK THEIR BEST</p><h1>Helping gardens<br/><em>look their best.</em></h1><p className="hero-sub">Reliable garden care, from lawn to tree work.</p><button className="light-button" onClick={() => scrollTo('contact')}>GET A FREE QUOTE <ArrowUpRight size={16}/></button></div>
-        <div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
-      </section>
-
-      <section id="about" className="intro split-section">
-        <div><p className="eyebrow">APPLE TREE LANDSCAPES</p><h2>Care for every<br/><em>corner of your garden.</em></h2></div>
-        <div className="body-copy"><p>Apple Tree Landscapes provides dependable tree and garden services to keep outdoor spaces neat, healthy and looking their best.</p><p>From regular lawn mowing and hedge cutting to tree felling, turf laying, fencing and pressure washing, we take care of the jobs that make a garden feel finished.</p><p>For a free, no-obligation quotation, call or contact Martin today.</p><button className="outline-button" onClick={() => scrollTo('services')}>VIEW OUR SERVICES <ArrowUpRight size={16}/></button></div>
-      </section>
-
-      <section id="services" className="services split-section"><div className="service-image"><img src="/assets/project-garden.png" alt="Well-kept garden with lawn and hedge" /></div><div className="dark-panel"><p className="eyebrow light">TREE & GARDEN SERVICES</p><h2>Everything your<br/><em>garden needs.</em></h2><p>Practical, professional help for gardens big and small — from routine maintenance to bigger outdoor projects.</p><div className="service-list">{services.map((s,i)=><div key={s}><span>{String(i+1).padStart(2,'0')}</span>{s}</div>)}</div><button className="light-button" onClick={() => scrollTo('contact')}>GET A FREE QUOTE <ArrowUpRight size={16}/></button></div></section>
-
-      <section id="projects" className="projects"><div className="section-heading"><div><p className="eyebrow">OUR WORK</p><h2>Simple jobs,<br/><em>beautiful results.</em></h2></div><p>From a freshly cut lawn to a new fence or tidy hedge, the details make the difference.</p></div><div className="project-grid"><article><img src="/assets/project-driveway.png" alt="Neat lawn and garden border"/><div><p className="eyebrow">01 · LAWN CARE</p><h3>Lawns looking their best</h3><button onClick={() => scrollTo('contact')}>REQUEST A QUOTE <ArrowUpRight size={15}/></button></div></article><article><img src="/assets/project-garden.png" alt="Landscaped backyard garden"/><div><p className="eyebrow">02 · HEDGES & FENCING</p><h3>Neat, tidy garden boundaries</h3><button onClick={() => scrollTo('contact')}>REQUEST A QUOTE <ArrowUpRight size={15}/></button></div></article></div></section>
-
-      <section id="contact" className="contact split-section"><div><p className="eyebrow">FREE QUOTATIONS</p><h2>Let’s get your<br/><em>garden sorted.</em></h2><p className="contact-note">For a free no-obligation quotation, call or contact Martin. Tell us what you need and we’ll be happy to help.</p><div className="contact-details"><a href="tel:07583666389"><Phone size={17}/>07583 666389</a><a href="mailto:jonmart2012@btinternet.com"><Mail size={17}/>jonmart2012@btinternet.com</a><span><MapPin size={17}/>Tree & garden services</span></div></div><form onSubmit={(e)=>{e.preventDefault(); alert('Thanks — Martin will be in touch soon.')}}><label>Name<input required placeholder="Your name"/></label><label>Email<input required type="email" placeholder="you@example.com"/></label><label>Tell us about your project<textarea required rows="5" placeholder="Lawn mowing, tree work, fencing..."></textarea></label><button className="outline-button" type="submit">SEND ENQUIRY <ArrowUpRight size={16}/></button></form></section>
+      <section id="home" className="hero dlc-hero"><img src="https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=2400&q=90" alt="Professional waste collection bins ready for removal"/><div className="hero-overlay"/><div className="hero-copy"><p className="eyebrow light">DLC VAN SERVICES · GLASGOW</p><h1>Clear space.<br/><em>Keep moving.</em></h1><p className="hero-sub">Reliable waste removal and man & van services.</p><button className="light-button" onClick={() => scrollTo('contact')}>MESSAGE FOR A QUOTE <ArrowUpRight/></button></div><div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div></section>
+      <section id="about" className="intro split-section"><div><p className="eyebrow">DLC VAN SERVICES</p><h2>Clear it out.<br/><em>Move forward.</em></h2></div><div className="body-copy"><p>We are a reliable local man & van team helping homes, gardens, garages and businesses get clear and stay clear.</p><p>From all waste uplifts and garage demolition to bin emptying, construction waste and garden clearouts, DLC Van Services makes the job straightforward.</p><p>Same-day service available. Prices from £30. Message us for a free quote.</p><button className="outline-button" onClick={() => scrollTo('services')}>SEE OUR SERVICES <ArrowUpRight/></button></div></section>
+      <section id="services" className="services split-section"><div className="service-image"><img src="/assets/dlc-tree-work.png" alt="DLC tree and garden removal work"/></div><div className="dark-panel"><p className="eyebrow light">WHAT WE DO</p><h2>From the garden<br/><em>to the garage.</em></h2><p>One dependable team for clearouts, removals and the outdoor jobs that need lifting, loading and taking away.</p><div className="service-list">{services.map((s,i)=><div key={s}><span>{String(i+1).padStart(2,'0')}</span>{s}</div>)}</div><button className="light-button" onClick={() => scrollTo('contact')}>GET A FREE QUOTE <ArrowUpRight/></button></div></section>
+      <section id="work" className="projects"><div className="section-heading"><div><p className="eyebrow">RECENT WORK</p><h2>Real jobs.<br/><em>Properly cleared.</em></h2></div><p>A few examples of the garden, hedge and tree work handled by the DLC team.</p></div><div className="project-grid"><article><img src="/assets/dlc-lawn-work.png" alt="DLC lawn clearance and garden work"/><div><p className="eyebrow">01 · GARDEN CLEARANCE</p><h3>Making space for a better lawn</h3><button onClick={() => scrollTo('contact')}>REQUEST A QUOTE <ArrowUpRight/></button></div></article><article><img src="/assets/dlc-hedge-work.png" alt="DLC hedge removal work"/><div><p className="eyebrow">02 · HEDGE REMOVAL</p><h3>Neater boundaries, cleaner spaces</h3><button onClick={() => scrollTo('contact')}>REQUEST A QUOTE <ArrowUpRight/></button></div></article><article><img src="/assets/dlc-tree-work.png" alt="DLC tree and garden removal work"/><div><p className="eyebrow">03 · TREE & HEDGE WORK</p><h3>Cleared safely and responsibly</h3><button onClick={() => scrollTo('contact')}>REQUEST A QUOTE <ArrowUpRight/></button></div></article></div></section>
+      <section id="contact" className="contact split-section"><div><p className="eyebrow">FREE QUOTES · SAME-DAY SERVICE</p><h2>Ready to clear<br/><em>some space?</em></h2><p className="contact-note">Message us with what needs removed and we’ll get back to you with a free quote. Prices from £30.</p><div className="contact-details"><a href="tel:07858458392"><Phone/>07858 458392</a><a href="https://www.facebook.com" target="_blank" rel="noreferrer"><Mail/>DLC Van Services on Facebook</a><span><MapPin/>Barrhead Road, Glasgow, G53 5</span></div></div><form onSubmit={(e)=>{e.preventDefault(); alert('Thanks — DLC Van Services will be in touch soon.')}}><label>Name<input required placeholder="Your name"/></label><label>Phone or email<input required placeholder="Your contact details"/></label><label>What needs clearing?<textarea required rows="5" placeholder="Garage, garden, rubbish, moving or delivery..."></textarea></label><button className="outline-button" type="submit">SEND ENQUIRY <ArrowUpRight/></button></form></section>
     </main>
-    <footer><div className="footer-brand">APPLE TREE<small>LANDSCAPES · TREE & GARDEN SERVICES</small></div><p>Helping gardens look their best with reliable, professional outdoor services.</p><div className="footer-links"><button onClick={() => scrollTo('about')}>ABOUT</button><button onClick={() => scrollTo('services')}>SERVICES</button><button onClick={() => scrollTo('projects')}>OUR WORK</button><button onClick={() => scrollTo('contact')}>CONTACT</button></div><small>© {new Date().getFullYear()} Apple Tree Landscapes</small></footer>
+    <footer><div className="footer-brand">DLC<small>VAN SERVICES · GLASGOW</small></div><p>Waste removal & all man and van services. Rubbish clearance, moving, deliveries, garden clearouts and more.</p><div className="footer-links"><button onClick={() => scrollTo('about')}>ABOUT</button><button onClick={() => scrollTo('services')}>SERVICES</button><button onClick={() => scrollTo('work')}>RECENT WORK</button><button onClick={() => scrollTo('contact')}>CONTACT</button></div><small>© {new Date().getFullYear()} DLC Van Services</small></footer>
   </div>
 }
-
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<App/>);
