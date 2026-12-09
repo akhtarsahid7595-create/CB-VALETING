@@ -1,0 +1,26 @@
+.mq-site { --cream:#f2f0ed; --ink:#111113; --forest:#09090a; --taupe:#d7d4ce; --line:rgba(17,17,19,.2); }
+.mq-site .nav { background:#f2f0ed; }
+.mq-site .brand.logo-brand { width:132px; height:58px; padding:0; display:flex; align-items:center; }
+.mq-site .logo-brand img { width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
+.mq-site .nav-cta, .mq-site .light-button, .mq-site .outline-button { border-color:#e8751a; }
+.mq-site .nav-cta { background:#e8751a; color:#111113; }
+.mq-site .dark-panel, .mq-site footer { background:#09090a; }
+.mq-site .package-list { border-top:1px solid rgba(232,117,26,.6); margin-bottom:38px; }
+.mq-site .package-list > div { border-bottom:1px solid rgba(232,117,26,.6); padding:20px 0; }
+.mq-site .package-title { display:grid; grid-template-columns:42px 1fr auto; align-items:center; gap:16px; }
+.mq-site .package-title span { color:#e8751a; font:11px 'DM Mono'; }
+.mq-site .package-title strong { font-size:20px; font-weight:500; }
+.mq-site .package-title b { color:#e8751a; font-size:18px; font-weight:500; }
+.mq-site .package-list p { font-size:13px; line-height:1.6; margin:12px 0 0 58px; max-width:420px; }
+.mq-site .work-empty { min-height:360px; border:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:50px 24px; background:linear-gradient(135deg,#fff,#edeae6); }
+.mq-site .work-empty > span { font:500 52px Georgia,serif; color:#e8751a; }
+.mq-site .work-empty h3 { font-size:28px; font-weight:500; margin:18px 0 10px; }
+.mq-site .work-empty p { max-width:420px; line-height:1.7; margin:0 0 15px; }
+.mq-site .footer-brand img { width:138px; height:90px; object-fit:contain; mix-blend-mode:screen; }
+@media (max-width:650px) {
+  .mq-site .brand.logo-brand { width:110px; height:52px; }
+  .mq-site .package-title { grid-template-columns:32px 1fr; }
+  .mq-site .package-title b { grid-column:2; }
+  .mq-site .package-list p { margin-left:0; }
+  .mq-site .footer-brand img { width:118px; }
+}
